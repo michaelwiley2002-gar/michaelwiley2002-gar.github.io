@@ -9,15 +9,22 @@
 <ul><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li>
 <li class="hide-sm"><a href="../index.html#skills">Skills</a></li><li><a href="../assets/Michael_Wiley_Resume.pdf">Resume</a></li></ul></div></nav>
 
-<main class="detail"><div class="wrap">
+<main class="detail"><div class="wrap narrow">
 <a class="back" href="../index.html#projects">← All projects</a>
 <h1>Piezo-Actuated Diaphragm Pump</h1><div class="meta">Nia Lab, Boston University · 2026, ongoing</div>
-<div class="hero-img">Photo coming soon</div>
-<div class="cols"><div>
-<h2>Overview</h2><p>Peristaltic pumps squeeze the tubing, which can damage blood cells over time. This project explores a piezo-actuated diaphragm pump as a gentler, more compact option for delivering blood.</p>
-<h2>What I did</h2><ul><li>Built the diaphragm pump around piezo actuators and a 1095 spring-steel shim.</li><li>Wrote DAQ control code for a traveling-wave drive, ramped valve timing and slow refill strokes to limit suction that damages cells.</li><li>Designed the pump-control electronics for an NI USB-6002 DAQ: an RC filter and op-amp stage that turns PWM into a 0 to 5 V control signal.</li><li>Built a calibrated pressure-sensor fixture and specified a PZT pulse sensor with a charge-amplifier readout.</li></ul>
-<h2>Outcome</h2><p>Ongoing. I&#x27;m working through hemolysis debugging and refining the drive waveforms.</p>
-</div><aside><h3>Role</h3><p>Nia Lab, Boston University</p><h3>Skills</h3><div class="tags"><span class="tag">Piezo Actuation</span><span class="tag">NI DAQ</span><span class="tag">Python</span><span class="tag">Circuit Design</span><span class="tag">Controls</span></div></aside></div>
+<article class="writeup">
+<h2>Problem</h2>
+<p>Peristaltic pumps deliver fluid by squeezing tubing, and that repeated crushing ruptures red blood cells (hemolysis), which compromises long-term blood delivery in research animals. The lab needed a compact pump that could move blood at low, steady flow rates without that damage.</p>
+<h2>Goal / Requirements</h2>
+<p>Develop a piezo-actuated diaphragm pump that moves fluid through gentle displacement instead of compression, reducing hemolysis while staying small enough for in vivo use.</p>
+<h2>Design &amp; Build</h2>
+<ul><li>Started with a linear stepper compressing a wider section of tubing, with solenoid pinch valves as check valves. Flow was irregular and the stepper ran hot, so I moved to piezo actuators for both the valves and the pumping chamber.</li><li>Used 1095 blue spring-steel shim as the flexible interface between the piezos and the tubing, for its fatigue life, high yield strength and stiffness for its thickness, and tested several shim thicknesses.</li><li>Wrote the DAQ control code. Valves are ramped from analog outputs so they open and close smoothly, they only switch while the chamber is held still, and the chamber refills slowly and ejects fast, because research points to suction as the main driver of cell damage.</li><li>Added a second scheme, a traveling wave: three piezos driven by the same waveform 120° apart, so the squeeze point moves from inlet to outlet and never fully closes the tube.</li></ul>
+<h2>Testing &amp; Results</h2>
+<ul><li>First hemolysis test at 50 µL/min: the diaphragm pump&#8217;s sample came out slightly darker than the Instech pump&#8217;s.</li><li>Two more rounds with diluted bovine blood, against the Instech pump and my peristaltic pumps, still showed higher hemolysis from the diaphragm pump.</li><li>Traced the likely causes: with only 0.4 mm of piezo travel on 1 mm OD tubing, the valve heads still partly pinch the tube when open; the middle chamber may be over-compressing; and pumping into a restricted section builds pressure gradients and shear. The ramped timing and traveling-wave code were written to address these.</li></ul>
+<h2>Next Steps</h2>
+<p>Ongoing. Next is hemolysis testing of the ramped-timing and traveling-wave schemes.</p>
+<h2>Skills &amp; Tools</h2><div class="tags"><span class="tag">Piezo Actuation</span><span class="tag">NI DAQ</span><span class="tag">Python</span><span class="tag">Controls</span><span class="tag">Hemolysis Testing</span></div>
+</article>
 </div></main>
 <footer><div class="wrap">© 2026 Michael Wiley · <a href="https://www.linkedin.com/in/michael-wiley-762644211/">LinkedIn</a> · <a href="mailto:michaelwiley2002@gmail.com">michaelwiley2002@gmail.com</a> <button type="button" class="copy-email link" data-email="michaelwiley2002@gmail.com">Copy</button></div></footer>
 <script src="../assets/site.js"></script>
