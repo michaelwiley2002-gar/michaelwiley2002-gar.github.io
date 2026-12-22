@@ -114,3 +114,8 @@ button.btn{font:inherit;font-weight:600;font-size:15px;background:transparent;cu
 .copy-email.done{background:var(--accent);color:var(--bg)}
 button.link{font:inherit;font-size:13px;background:none;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--accent);cursor:pointer;margin-left:4px}
 button.link.done{border-color:var(--accent)}
+
+/* headshot */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:center}
+.headshot{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+@media (max-width:800px){.hero-grid{grid-template-columns:1fr;gap:28px}.headshot{width:200px;order:-1}}
