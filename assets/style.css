@@ -138,3 +138,27 @@ button.link.done{border-color:var(--accent)}
 @media (max-width:640px){.gallery.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gallery img{max-width:100%;height:auto}
 .gallery.g4 img,.gallery.strip img{aspect-ratio:3/4;object-fit:cover}
+
+/* text with a video beside it */
+.media-row{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:24px;align-items:start;margin:8px 0 16px}
+.media-row .media-text p:first-child{margin-top:0}
+.side-video{margin:0}
+.side-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#000}
+@media (max-width:640px){.media-row{grid-template-columns:1fr}.side-video{max-width:260px;margin:0 auto}}
+.gallery.heads{align-items:end}
+.gallery.heads img{width:100%;height:auto;max-height:240px;object-fit:contain}
+@media (max-width:640px){.gallery.heads{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gallery.heads figcaption{font-size:11px}}
+.side-col{display:flex;flex-direction:column;gap:12px}
+.side-photo{margin:0}
+.side-photo img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+@media (max-width:640px){.side-col{max-width:260px;margin:0 auto;width:100%}.side-col .side-video{max-width:none}}
+
+/* media row under text: equal columns, same height, never distorted */
+.media-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;margin:16px 0 24px;align-items:start}
+.media-strip figure{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center}
+.media-strip figure img{align-self:stretch}
+.media-strip img,.media-strip video{display:block;width:100%;height:340px;object-fit:contain;border-radius:8px}
+.media-strip img{background:#fff}
+.media-strip video{background:#000;width:auto;max-width:100%;aspect-ratio:9/16;margin:0 auto}
+.media-strip figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+@media (max-width:640px){.media-strip{gap:8px}.media-strip img,.media-strip video{height:220px}.media-strip figcaption{font-size:11px}}
