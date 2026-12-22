@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Piezo-Actuated Diaphragm Pump | Michael Wiley</title>
 <meta name="description" content="Michael Wiley, mechanical engineer (Boston University). Medical devices, fixtures, pumps and fabrication.">
-<link rel="stylesheet" href="../assets/style.css?v=6">
+<link rel="stylesheet" href="../assets/style.css?v=7">
 </head><body>
 <nav><div class="wrap"><a class="brand" href="../index.html">Michael Wiley</a>
 <ul><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li>
@@ -22,10 +22,16 @@
 <h2>Design &amp; Build</h2>
 <p>The pump went through four iterations, each driven by what the last one revealed.</p>
 <h3>V1: Linear stepper + solenoid pinch valves</h3>
-<p>A linear stepper drove the central compression stroke, with two solenoid pinch valves from existing lab stock as the inlet and outlet. They weren&#8217;t designed for tubing this small, so I cut off the stock heads and designed a custom fixture attachment to pinch the 3 Fr tube. The solenoids still weren&#8217;t strong enough to reliably occlude the tubing every cycle.</p>
-<div class="gallery strip"><figure><img src="../assets/img/piezo-pump/v1-1.jpg" alt="Diaphragm pump build photo" loading="lazy"></figure><figure><img src="../assets/img/piezo-pump/v1-2.jpg" alt="Diaphragm pump build photo" loading="lazy"></figure><figure><img src="../assets/img/piezo-pump/v1-3.jpg" alt="Diaphragm pump build photo" loading="lazy"></figure><figure><img src="../assets/img/piezo-pump/v1-4.jpg" alt="Diaphragm pump build photo" loading="lazy"></figure></div>
+<div class="media-row">
+<div class="media-text">
+<p>A linear stepper drove the central compression stroke, with two pinch-valve solenoids from existing lab stock as the inlet and outlet. They weren&#8217;t designed for tubing this small, so I cut off the stock heads and designed custom 3D-printed heads to pinch the 3 Fr tube (CAD below).</p>
+<p>The fit between the printed heads and the cut solenoids wasn&#8217;t exact, and the valves actuated inconsistently. For initial testing I used the base solenoids with shims stuck in between. Because these solenoids were inconsistent, I moved to open-frame push solenoids in V2.</p>
+</div>
+<figure class="side-video"><video src="../assets/img/piezo-pump/v1-video.mp4" poster="../assets/img/piezo-pump/v1-poster.jpg" muted autoplay loop playsinline controls preload="metadata" aria-label="V1 solenoid pinch valve actuating"></video></figure>
+</div>
+<div class="gallery g3 heads"><figure><img src="../assets/img/piezo-pump/v1-head-1.png" alt="CAD of the custom pinch-valve head mounted on the solenoid" loading="lazy"><figcaption>Custom 3 Fr head on the solenoid (CAD)</figcaption></figure><figure><img src="../assets/img/piezo-pump/v1-head-2.png" alt="CAD of the custom pinch-valve head" loading="lazy"><figcaption>Custom pinch-valve head (CAD)</figcaption></figure><figure><img src="../assets/img/piezo-pump/v1-head-3.jpg" alt="Printed head fitted to the cut solenoid" loading="lazy"><figcaption>Printed head fitted to the cut solenoid</figcaption></figure></div>
 <h3>V2: Linear stepper + custom push solenoids</h3>
-<p>I sourced open-frame push solenoids with custom heads sized for 3 Fr tubing and mounted them with the stepper on a stage I designed and laser-cut from acrylic (CO&#8322; laser). Valve closure improved, but the solenoids heated up during continuous operation, and the stepper&#8217;s stroke resolution was too coarse for fine flow control.</p>
+<p>To get consistent valve closure, I switched to open-frame push solenoids with custom heads sized for 3 Fr tubing and mounted them with the stepper on a stage I designed and laser-cut from acrylic (CO&#8322; laser). Valve closure improved, but the solenoids heated up during continuous operation, and the stepper&#8217;s stroke resolution was too coarse for fine flow control.</p>
 <div class="gallery strip"><figure><img src="../assets/img/piezo-pump/v2-1.jpg" alt="Diaphragm pump build photo" loading="lazy"></figure><figure><img src="../assets/img/piezo-pump/v2-2.jpg" alt="Diaphragm pump build photo" loading="lazy"></figure><figure><img src="../assets/img/piezo-pump/v2-3.jpg" alt="Diaphragm pump build photo" loading="lazy"></figure></div>
 <h3>V3: Piezo actuation</h3>
 <p>I moved to piezo stacks (Thorlabs PK2FVF1) for both the valves and the central chamber, driven by a PDm200 miniature piezo driver. Piezos can cycle continuously with negligible heat and give very fine, repeatable travel, which addresses both V2 failure modes. I designed and fabricated the housing that holds the three actuators against the tubing, printed in Formlabs Clear V4.1 resin.</p>

@@ -138,3 +138,13 @@ button.link.done{border-color:var(--accent)}
 @media (max-width:640px){.gallery.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .gallery img{max-width:100%;height:auto}
 .gallery.g4 img,.gallery.strip img{aspect-ratio:3/4;object-fit:cover}
+
+/* text with a video beside it */
+.media-row{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:24px;align-items:start;margin:8px 0 16px}
+.media-row .media-text p:first-child{margin-top:0}
+.side-video{margin:0}
+.side-video video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#000}
+@media (max-width:640px){.media-row{grid-template-columns:1fr}.side-video{max-width:260px;margin:0 auto}}
+.gallery.heads{align-items:end}
+.gallery.heads img{width:100%;height:auto;max-height:240px;object-fit:contain}
+@media (max-width:640px){.gallery.heads{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gallery.heads figcaption{font-size:11px}}
