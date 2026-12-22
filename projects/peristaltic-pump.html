@@ -9,15 +9,22 @@
 <ul><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li>
 <li class="hide-sm"><a href="../index.html#skills">Skills</a></li><li><a href="../assets/Michael_Wiley_Resume.pdf">Resume</a></li></ul></div></nav>
 
-<main class="detail"><div class="wrap">
+<main class="detail"><div class="wrap narrow">
 <a class="back" href="../index.html#projects">← All projects</a>
 <h1>Adjustable Peristaltic Pump for Blood Delivery</h1><div class="meta">Nia Lab, Boston University · 2026</div>
-<div class="hero-img">Photo coming soon</div>
-<div class="cols"><div>
-<h2>Overview</h2><p>Live-animal imaging experiments need a steady, low flow of blood or perfusate that doesn&#x27;t damage red cells. Commercial pumps are expensive and hard to adapt, so I designed and built an adjustable peristaltic pump in-house.</p>
-<h2>What I did</h2><ul><li>Designed the pump in SolidWorks and machined it on the CNC mill and lathe, with an overmolded polyurethane face against the tubing.</li><li>Made occlusion adjustable so flow can be tuned across roughly 100 to 200 µL/min.</li><li>Ran it continuously for days at about 100 µL/min.</li><li>Ran hemolysis tests with bovine blood and compared the results against commercial Instech pumps.</li></ul>
-<h2>Outcome</h2><p>Hemolysis matched the commercial Instech pumps, giving the lab a cheaper pump it can modify for its own experiments.</p>
-</div><aside><h3>Role</h3><p>Nia Lab, Boston University</p><h3>Skills</h3><div class="tags"><span class="tag">SolidWorks</span><span class="tag">CNC Machining</span><span class="tag">Lathe</span><span class="tag">Overmolding</span><span class="tag">Hemolysis Testing</span></div></aside></div>
+<article class="writeup">
+<h2>Problem</h2>
+<p>The lab&#8217;s in vivo experiments need a steady, low flow of blood that doesn&#8217;t damage red cells. Commercial pumps are expensive and hard to adapt to custom setups, so the lab needed one it could build, tune and modify in-house.</p>
+<h2>Goal / Requirements</h2>
+<ul><li>Adjustable flow in the range of roughly 100 to 200 µL/min.</li><li>Run continuously for days without the tubing slipping or wearing through.</li><li>Hemolysis on par with the commercial Instech pumps the lab already uses.</li><li>Speed control from the lab&#8217;s NI DAQ as well as by hand.</li></ul>
+<h2>Design &amp; Build</h2>
+<ul><li>Designed the pump in SolidWorks and machined the ¼&#8221; aluminum body on the CNC mill and lathe. It fits a range of 12 V DC motors and has a fine adjustment for occlusion.</li><li>Cast polyurethane pump faces in Mold Star 31T and Ecoflex 30 molds, compared 55A and 70A urethanes, and chose 70A because it was firmer and less sticky. Later printed faces in 85A TPU at different infills.</li><li>Moved the tubing mounts level with the motor mount, which turned jittery flow into nearly continuous flow and stopped the tubing from slipping.</li><li>Built the control electronics: an RC low-pass filter and op-amp stage (1.5× gain) that turns the DAQ&#8217;s 3.3 V PWM output into a steady ~5 V analog control signal, plus a printed housing with manual speed control, a DAQ input, power and a purge button.</li></ul>
+<h2>Testing &amp; Results</h2>
+<ul><li>Initial flow measured around 200 µL/min; with a PWM motor governor, flow was tuned to ~100 µL/min and checked with a syringe and micropipette.</li><li>Pumps ran all weekend unattended and were still pumping on Monday, with only slight wear on the cast face. A 60% infill TPU face held up through 4 days of continuous use.</li><li>In a ~4 hour hemolysis test with bovine blood, two of these pumps ran against two Instech pumps, and the results were approximately the same.</li><li>Built several working pump assemblies for the lab.</li></ul>
+<h2>Next Steps</h2>
+<p>Refining the internal fixturing for better fit and alignment, and an in-house roller design modeled on the Instech roller (on hold).</p>
+<h2>Skills &amp; Tools</h2><div class="tags"><span class="tag">SolidWorks</span><span class="tag">CNC Machining</span><span class="tag">Lathe</span><span class="tag">Overmolding</span><span class="tag">Circuit Design</span><span class="tag">Hemolysis Testing</span></div>
+</article>
 </div></main>
 <footer><div class="wrap">© 2026 Michael Wiley · <a href="https://www.linkedin.com/in/michael-wiley-762644211/">LinkedIn</a> · <a href="mailto:michaelwiley2002@gmail.com">michaelwiley2002@gmail.com</a> <button type="button" class="copy-email link" data-email="michaelwiley2002@gmail.com">Copy</button></div></footer>
 <script src="../assets/site.js"></script>

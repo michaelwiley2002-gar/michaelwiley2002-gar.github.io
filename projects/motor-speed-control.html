@@ -13,24 +13,30 @@
 <a class="back" href="../index.html#projects">← All projects</a>
 <h1>Motor Speed Control</h1><div class="meta">Boston University, ME 360 Project</div>
 <article class="writeup">
+<h2>Problem</h2>
+<p class="added">A tall rod standing on a moving cart tips over if the cart accelerates too hard, so the fastest trip depends on choosing the right speed profile and wheel size.</p>
+<h2>Goal / Requirements</h2>
 <p>The objective of this project was to transport a 1 ft long vertical rod (cross section 1x1 inches) a distance of 5ft and back in the fastest time possible without causing the rod to topple during the translation. This project aided in the development of motor speed control skills, simulation modeling, and mechanical design.</p>
-<h2>SolidWorks Motion Analysis</h2>
+<h2>Design &amp; Build</h2>
+<h3>SolidWorks Motion Analysis</h3>
 <p>To determine the optimal velocity profile to transport the rod we employed a SolidWorks simulation using the motion analysis add-in. After modeling the the cart platform and wheels and mating them together in an assembly, wherein the wheels are free to spin relative to the cart body and travel along a straight track (via rack and pinion mates), the CAD model of the 1 ft rod was mated to the carts platform. The mates used limit 6 DOF of movement of the bar as to simulate pin reaction forces on either end of the bar at its interface with the cart. To find the maximum acceleration before the bar tips I plotted the reaction force in the vertical direction as the car accelerates; when the reaction force is zero is when that end starts to lift of the platform. Exporting the plot to excel let me isolate the exact time at which this reaction force goes to zero--this same time directly corresponds to our maximum angular acceleration.</p>
-<h2>Initial Assembly</h2>
+<h3>Initial Assembly</h3>
 <p>The first motion analysis I conducted had random wheel radius, 0.66 inches, however it allowed me to isolate the angular acceleration (deg/sec^2) at which the bar toppled. From the table on the right this occurs at approx. 0.36 seconds. The corresponding angular acceleration was 2600 deg/sec^2 which is 45.38 rad/s^2. Using this value and the correspond wheel radius I calculated the max linear acceleration of the cart to be approx. 30 in/sec^2.</p>
-<div class="gallery g1"><figure><img src="../assets/img/motor-speed-control/01.jpg" alt="MOTOR SPEED CONTROL" loading="lazy"></figure></div>
+<div class="gallery g1"><figure><img alt="MOTOR SPEED CONTROL" loading="lazy" src="../assets/img/motor-speed-control/01.jpg"/></figure></div>
 <p>After conducting this initial simulation I determined the motor available for use in this project has a maximum rpm of 260 ~ 27.27 rad/sec, thus the maximum corresponding linear velocity with wheel radius 0.66 inches was 18 in/sec, which would not provide a sufficient profile for maximizing our desired motion. Ideally the profile would be triangular where the cart would accelerate to 60 in/sec in one second and back to zero in another (area under curve = 5ft), however with a max linear velocity of 30 in/sec^2 this is not feasible. The best way to maximize the profile is to match the maximum linear velocity to the maximum linear acceleration. Doing such adjusts the radius of the carts wheels up to approx. 1.1 inches.</p>
-<h2>Final Assembly</h2>
+<h3>Final Assembly</h3>
 <p>In the final assembly the wheels were adjusted to 1.1 inches, and the cart body was redesigned to be a better platform for this simple motion. After rerunning the simulation the maximum angular acceleration was found to be 800 deg/sec^2 which when converted to rad/sec^2 and multiples by the new wheel radius returns 30 in/sec^2, confirming that the maximum acceleration is correct. The new velocity profile accelerates to 30 in/sec in one second stays at terminal velocity for a sec and then returns to 0 in/sec in another second. The area under the curve is 60 in/5ft, thus we can replicate the opposite profile to return the cart back to its origin. This can be seen on the plot on the below</p>
-<div class="gallery g2"><figure><img src="../assets/img/motor-speed-control/02.png" alt="MOTOR SPEED CONTROL" loading="lazy"></figure><figure><img src="../assets/img/motor-speed-control/03.png" alt="MOTOR SPEED CONTROL" loading="lazy"></figure></div>
+<div class="gallery g2"><figure><img alt="MOTOR SPEED CONTROL" loading="lazy" src="../assets/img/motor-speed-control/02.png"/></figure><figure><img alt="MOTOR SPEED CONTROL" loading="lazy" src="../assets/img/motor-speed-control/03.png"/></figure></div>
 <p>The force plot shows that it will not topple with the profile as when initially accelerating it is almost as zero but never crosses that threshold. The reason why the force goes to .4 is because this represents the car decelerating wherein the other end of the bar begins to lift from the cart.</p>
-<h2>Fastest Time (There and Back): 6 seconds</h2>
-<h2>Cart Design and Results</h2>
+<h3>Cart Design and Results</h3>
 <p>After conducting the motion study my group decided to utilize my motion study profile, and thus we designed and printed a set of wheels with a 1 inch radius. The additional 0.1 inches was accounted for by the rubber O-rings which we fixed to the wheel to act as the tire. The cart itself was driven by a 12V gearbox motor which utilized a belt to drive the rear axle of the cart. We designed a motor mount which was screwed down onto the carts base plate, resisting the torque of the motor allowing for it to be translated to the belt and as result motion of the vehicle. Additionally to conserve space we designed and laser cut mounts for our electrical hardware, i.e. our Arduino Uno and red board.</p>
-<div class="gallery g3"><figure><img src="../assets/img/motor-speed-control/04.jpg" alt="MOTOR SPEED CONTROL" loading="lazy"></figure><figure><img src="../assets/img/motor-speed-control/05.png" alt="MOTOR SPEED CONTROL" loading="lazy"></figure><figure><img src="../assets/img/motor-speed-control/06.png" alt="MOTOR SPEED CONTROL" loading="lazy"></figure></div>
-<h2>Final Time and Video</h2>
+<div class="gallery g3"><figure><img alt="MOTOR SPEED CONTROL" loading="lazy" src="../assets/img/motor-speed-control/04.jpg"/></figure><figure><img alt="MOTOR SPEED CONTROL" loading="lazy" src="../assets/img/motor-speed-control/05.png"/></figure><figure><img alt="MOTOR SPEED CONTROL" loading="lazy" src="../assets/img/motor-speed-control/06.png"/></figure></div>
+<h2>Testing &amp; Results</h2>
+<p class="callout">Fastest Time (There and Back): 6 seconds</p>
+<h3>Final Time and Video</h3>
 <p>After wiring and coding the arduino we powered our car, and quickly we able to get the car to replicate the exact profile created in the motion study. In sum we succeeded to in transporting our cart 5ft and back without the bar toppling; the time was 6 seconds. See the video below:</p>
-<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/VDUOHyAePWg" title="Project video" allowfullscreen loading="lazy"></iframe></div>
+<div class="video"><iframe allowfullscreen="" loading="lazy" src="https://www.youtube-nocookie.com/embed/VDUOHyAePWg" title="Project video"></iframe></div>
+<h2>Skills &amp; Tools</h2><div class="tags"><span class="tag">SolidWorks Motion</span><span class="tag">Arduino</span><span class="tag">Motor Control</span><span class="tag">Laser Cutting</span></div>
 </article>
 </div></main>
 <footer><div class="wrap">© 2026 Michael Wiley · <a href="https://www.linkedin.com/in/michael-wiley-762644211/">LinkedIn</a> · <a href="mailto:michaelwiley2002@gmail.com">michaelwiley2002@gmail.com</a> <button type="button" class="copy-email link" data-email="michaelwiley2002@gmail.com">Copy</button></div></footer>

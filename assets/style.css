@@ -119,3 +119,10 @@ button.link.done{border-color:var(--accent)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:center}
 .headshot{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
 @media (max-width:800px){.hero-grid{grid-template-columns:1fr;gap:28px}.headshot{width:200px;order:-1}}
+
+/* project page sections */
+.writeup h2{padding-top:14px;border-top:1px solid var(--line)}
+.writeup h2:first-child{border-top:0;padding-top:0}
+.writeup h3{font-size:17px;margin:24px 0 8px}
+.writeup .callout{font-size:19px;font-weight:700;color:var(--accent)}
+.writeup .tags{margin-top:6px}
