@@ -131,3 +131,10 @@ button.link.done{border-color:var(--accent)}
 .gallery.g4 img{aspect-ratio:3/4;object-fit:cover}
 .gallery.concept img{max-height:420px}
 @media (max-width:640px){.gallery.g4{grid-template-columns:1fr 1fr}}
+
+/* build-photo strips: side by side, same size, never distorted */
+.gallery.strip{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gallery.strip img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+@media (max-width:640px){.gallery.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gallery img{max-width:100%;height:auto}
+.gallery.g4 img,.gallery.strip img{aspect-ratio:3/4;object-fit:cover}
