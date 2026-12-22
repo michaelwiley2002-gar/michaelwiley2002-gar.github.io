@@ -126,3 +126,4 @@ button.link.done{border-color:var(--accent)}
 .writeup h3{font-size:17px;margin:24px 0 8px}
 .writeup .callout{font-size:19px;font-weight:700;color:var(--accent)}
 .writeup .tags{margin-top:6px}
+.gallery.top{margin:0 0 32px}.gallery.top img{height:auto}
