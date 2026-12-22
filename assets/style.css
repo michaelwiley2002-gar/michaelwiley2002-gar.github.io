@@ -162,3 +162,12 @@ button.link.done{border-color:var(--accent)}
 .media-strip video{background:#000;width:auto;max-width:100%;aspect-ratio:9/16;margin:0 auto}
 .media-strip figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
 @media (max-width:640px){.media-strip{gap:8px}.media-strip img,.media-strip video{height:220px}.media-strip figcaption{font-size:11px}}
+
+/* photo floated beside a paragraph */
+.inline-fig{float:right;width:190px;margin:4px 0 12px 24px}
+.inline-fig img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line)}
+.inline-fig figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+.writeup .gallery,.writeup .media-strip,.writeup h3{clear:both}
+@media (max-width:640px){.inline-fig{float:none;width:auto;max-width:240px;margin:12px auto}}
+.gallery.strip.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:640px){.gallery.strip.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
