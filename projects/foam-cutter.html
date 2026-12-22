@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NiChrome Foam Cutter | Michael Wiley</title>
+<meta name="description" content="Michael Wiley, mechanical engineer (Boston University). Medical devices, fixtures, pumps and fabrication.">
+<link rel="stylesheet" href="../assets/style.css">
+</head><body>
+<nav><div class="wrap"><a class="brand" href="../index.html">Michael Wiley</a>
+<ul><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li>
+<li class="hide-sm"><a href="../index.html#skills">Skills</a></li><li><a href="../assets/Michael_Wiley_Resume.pdf">Resume</a></li></ul></div></nav>
+
+<main class="detail"><div class="wrap narrow">
+<a class="back" href="../index.html#projects">← All projects</a>
+<h1>NiChrome Foam Cutter</h1><div class="meta">Boston University, ME 360 Project · Feb 2024 to May 2024</div>
+<article class="writeup">
+<h2>Overview</h2>
+<p>The primary objective of this project was to acquire experience in designing, building, and testing a 2.5 DOF linear system, specifically that of a foam cutter using a NiChrome wire. The assembly operates via movement along the x-axis, y-axis, and the z-axis (wherein the tooling is fixed).</p>
+<p>The linear stages are all driven by stepper motors, two which operate the x-axis, and one for each the y-axis and z-axis. The x-axis and y-axis steppers give motion to the system via belts which are attached to either ends of the stage which move custom designed parts. The x-axis translates the components which hold the y-axis stage and then the y-axis moves the tool itself. The z-axis motion is controlled by a scissor lift mechanism which raises the plate (also holding the foam stock), to the level needed to be cut by the wire. The stepper motor in this case instead utilizes a large lead screw coupled to the stepper which drives a nut along its length which effectively lowers and raises the platform.</p>
+<div class="gallery g1"><figure><img src="../assets/img/foam-cutter/01.jpg" alt="NICHROME FOAM CUTTER" loading="lazy"></figure></div>
+<p>The steppers themselves are connected to a Makerbase MKS V1.6 which then uses the Gcode produced by the client Repetier Host to produce the systems movement</p>
+<h2>Initial X and Y-Axis Assembly Prototype</h2>
+<p>The mechanical design of the project kicked off with the design of the pulley system required to move the mounted end effector in the X-Y plane. To do so, two 8020 aluminum bars in parallel were utilized, each with there own belt system to allow translation in the x direction. The moving parts on either of these bars were designed to allow for a third bar to attach to the system perpendicularly to the other two; this is the y-axis, driven again by a stepper motor and belt. Overall, this initial assembly worked well, however at this stage in the design the 3D-printed parts which were produced had low tolerances that later needed adjusting, often causing the parts to break due to low infill density. One additional struggle was refining the distance between teeth on the moving parts. It took a few prints to get the right spacing so the belts teeth would be a tight fit.</p>
+<h2>Initial Z-Axis Prototype</h2>
+<p>Instead of driving the motion of the end effector itself I devised a plan to move the stock to the end effector: this being a scissor lift. Seen on the right is the first prototype which didn't move well, but served as the building block for our final design.</p>
+<div class="gallery g2"><figure><img src="../assets/img/foam-cutter/02.png" alt="NICHROME FOAM CUTTER" loading="lazy"></figure><figure><img src="../assets/img/foam-cutter/03.png" alt="NICHROME FOAM CUTTER" loading="lazy"></figure></div>
+<h2>Final Z-Axis</h2>
+<p>The final assembly for controlling motion from the lens of the Z-plane used a lead screw to drive a nut allowing for the pins to slide along a rail section. The lift was fixed this to a base plate which would also hold the X and Y-axis sections. The translation from this final lift was smooth and true to the Gcode that would be uploaded to this drive.</p>
+<div class="gallery g2"><figure><img src="../assets/img/foam-cutter/04.png" alt="NICHROME FOAM CUTTER" loading="lazy"></figure><figure><img src="../assets/img/foam-cutter/05.jpg" alt="NICHROME FOAM CUTTER" loading="lazy"></figure></div>
+<h2>Final X and Y-Axis Assembly (Including End Effector)</h2>
+<p>Our final X-Y axes didn't change too much asides from minor adjustments made to the prototyped parts to shore up there strength (such as ribbing). We implemented a 4th 8020 bar to clock the motion in the X direction so that the two drives would move truly in parallel.</p>
+<p>The end effector is fixed to a 3rd traverse in the Y-axis which houses a hoop wherein clay was set with the NiChrome wire. It is powered directly from a external power supply using 3.5 amps current. In initial testing we had no problems with cutting foam, and there was no smoke created during our cuts.</p>
+<div class="gallery g1"><figure><img src="../assets/img/foam-cutter/06.png" alt="NICHROME FOAM CUTTER" loading="lazy"></figure></div>
+</article>
+</div></main>
+<footer><div class="wrap">© 2026 Michael Wiley · <a href="https://www.linkedin.com/in/michael-wiley-762644211/">LinkedIn</a> · <a href="mailto:michaelwiley2002@gmail.com">Email</a></div></footer>
+</body></html>

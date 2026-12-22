@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Bike Light | Michael Wiley</title>
+<meta name="description" content="Michael Wiley, mechanical engineer (Boston University). Medical devices, fixtures, pumps and fabrication.">
+<link rel="stylesheet" href="../assets/style.css">
+</head><body>
+<nav><div class="wrap"><a class="brand" href="../index.html">Michael Wiley</a>
+<ul><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li>
+<li class="hide-sm"><a href="../index.html#skills">Skills</a></li><li><a href="../assets/Michael_Wiley_Resume.pdf">Resume</a></li></ul></div></nav>
+
+<main class="detail"><div class="wrap narrow">
+<a class="back" href="../index.html#projects">← All projects</a>
+<h1>Smart Bike Light</h1><div class="meta">Boston University, EK 210</div>
+<article class="writeup">
+<p>The primary function of this product is to provide a long-lasting illumination device that automatically adjusts its brightness in accordance with the combination of the rider's speed and surrounding light conditions, improving the biker’s ability to see the area directly in front of them in urban and suburban street settings, particularly at night.</p>
+<div class="gallery g1"><figure><img src="../assets/img/smart-bike-light/01.png" alt="SMART BIKE LIGHT" loading="lazy"></figure></div>
+<h2>Sensing &amp; Light Elements</h2>
+<ul><li>BH1750 Light Sensor<ul><li>Detects ambient light level</li><li>Positioned in the top facing facade of the bike lights main housing</li></ul></li><li>Infrared (IR) Obstacle Sensor<ul><li>In the interest of safety and ease of use, an obstacle sensor was implemented to detect a bike spoke coated with reflective tape<ul><li>By reducing the IR sensor’s sensitivity, it can selectively detect only the reflective bike spoke and thus measure the number of complete revolutions</li></ul></li></ul></li><li>10 Watt LED<ul><li>The variable light source</li></ul></li></ul>
+<div class="gallery g2"><figure><img src="../assets/img/smart-bike-light/02.jpg" alt="SMART BIKE LIGHT" loading="lazy"></figure><figure><img src="../assets/img/smart-bike-light/03.jpg" alt="SMART BIKE LIGHT" loading="lazy"></figure></div>
+<p>Another important feature of the product is the code, and how the appropriate brightness is computed. In short, the Arduino reads a digital value from the brightness sensor, and uses a counter function to compute the number of complete revolutions made by the wheel in a set period of time. Using two linear functions, these two sensor values are summed to produce a decimal value between 0 and 255, which is outputted to the MOSFET to adjust brightness. The BH1750 is refreshed at a rate of 100Hz, while the speed value is only recalculated at a rate of 10Hz to maintain reasonable accuracy.</p>
+<p>The entire device is powered by a rechargeable 2200mAh LiPo drone battery, and is contained within a single housing, except for the IR sensor, which is housed separately in a small housing; both housings are connected by a 3ft. cable. The main housing fastens to the bike via a pre-bought bicycle clamp which attaches to the primary housing through an 10/32 threaded mount. The 10-watt LED source is secured to a reflective cone paired with a concave lens allowing for light to exit the housing; additionally there is a switch for turning the light on and a small hole with an acrylic face protecting the BH1750 sensor.</p>
+<div class="gallery g3"><figure><img src="../assets/img/smart-bike-light/04.png" alt="IR sensor housing shell" loading="lazy"><figcaption>IR sensor housing shell</figcaption></figure><figure><img src="../assets/img/smart-bike-light/05.png" alt="IR sensor housing top" loading="lazy"><figcaption>IR sensor housing top</figcaption></figure><figure><img src="../assets/img/smart-bike-light/06.png" alt="Primary housing top" loading="lazy"><figcaption>Primary housing top</figcaption></figure><figure><img src="../assets/img/smart-bike-light/07.png" alt="Primary housing base" loading="lazy"><figcaption>Primary housing base</figcaption></figure></div>
+<h2>General Metrics</h2>
+<ul><li>Reliable: Operates without failure for at least 100 hours</li><li>Durable: water resistant, impact-resistant under 3m/s</li><li>Non-distracting: brightness does not exceed 1,500 lumens at 100 ft.</li><li>Portable: Max. Dimensions do not exceed 15cm x 15cm x 15cm</li><li>Secure against thefts: Cannot be removed without star screwdriver</li><li>Variable brightness: Automatically adjusts brightness based on ambient lighting and speed (accurate speed sensing within 5 mph of true ground speed)</li><li>Signaling Abilities: Ability to flash 60-80Hz, display red for brake</li><li>Adjustable/flexible: Mount is able to twist 30 degrees in any direction</li><li>Long battery life: Continuously operates for min. 8-10 hours on a single charge</li><li>Easy to use/ergonomic: Max. one user input device (switch/button/knob to toggle on/off or between signaling modes)</li></ul>
+<div class="gallery g3"><figure><img src="../assets/img/smart-bike-light/08.png" alt="SMART BIKE LIGHT" loading="lazy"></figure><figure><img src="../assets/img/smart-bike-light/09.png" alt="SMART BIKE LIGHT" loading="lazy"></figure><figure><img src="../assets/img/smart-bike-light/10.png" alt="Circuit diagram" loading="lazy"><figcaption>Circuit diagram</figcaption></figure><figure><img src="../assets/img/smart-bike-light/11.png" alt="Final code used in device" loading="lazy"><figcaption>Final code used in device</figcaption></figure></div>
+</article>
+</div></main>
+<footer><div class="wrap">© 2026 Michael Wiley · <a href="https://www.linkedin.com/in/michael-wiley-762644211/">LinkedIn</a> · <a href="mailto:michaelwiley2002@gmail.com">Email</a></div></footer>
+</body></html>
