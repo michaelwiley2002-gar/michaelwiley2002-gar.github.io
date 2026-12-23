@@ -179,3 +179,6 @@ button.link.done{border-color:var(--accent)}
 .media-strip.plots img{height:auto;object-fit:contain;border:1px solid var(--line)}
 .media-strip.plots{align-items:end}
 @media (max-width:640px){.media-strip.plots{grid-auto-flow:row;grid-template-columns:1fr}}
+.cycle-fig{margin:16px 0 8px}
+.cycle-fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.cycle-fig figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
