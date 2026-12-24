@@ -190,3 +190,17 @@ button.link.done{border-color:var(--accent)}
 .job .job-img{display:block;width:100%;max-width:180px;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:10px;margin-bottom:10px}
 @media (max-width:700px){.job .job-img{max-width:160px}}
 .job .job-img.logo{object-fit:contain;background:#fff;border:1px solid var(--line);padding:10px;box-sizing:border-box}
+/* V1 flow layout */
+.text-fig{display:grid;grid-template-columns:1fr 220px;gap:24px;align-items:center;margin:8px 0 16px;clear:both}
+.text-fig p{margin:0}
+.text-fig figure{margin:0}
+.text-fig img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+.text-fig figcaption,.photo-grid figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px;line-height:1.35}
+.writeup .text-fig + .media-strip{margin-top:4px}
+.photo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:8px 0 24px;clear:both}
+.photo-grid figure{margin:0}
+.photo-grid img{display:block;width:100%;aspect-ratio:3/4;height:auto;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.photo-grid img[src$=".png"]{object-fit:contain;background:#c8ccd6}
+@media (max-width:640px){.text-fig{grid-template-columns:1fr;gap:12px}.text-fig figure{max-width:260px;margin:0 auto}.photo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+.text-fig.short{grid-template-columns:1fr 260px}.text-fig.short img{aspect-ratio:4/3;object-fit:cover;object-position:50% 40%}
+@media (max-width:640px){.text-fig.short{grid-template-columns:1fr}}
