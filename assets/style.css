@@ -204,3 +204,19 @@ button.link.done{border-color:var(--accent)}
 @media (max-width:640px){.text-fig{grid-template-columns:1fr;gap:12px}.text-fig figure{max-width:260px;margin:0 auto}.photo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
 .text-fig.short{grid-template-columns:1fr 260px}.text-fig.short img{aspect-ratio:4/3;object-fit:cover;object-position:50% 40%}
 @media (max-width:640px){.text-fig.short{grid-template-columns:1fr}}
+.fig-stack{display:grid;gap:14px}
+body:not(.ed-on) .writeup p.ed-blank:empty{display:none}
+.text-fig,.text-fig.short{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+@media (max-width:640px){.text-fig,.text-fig.short{grid-template-columns:1fr}}
+.fig-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:600px;margin:12px auto 24px;align-items:start}
+.fig-pair figure{margin:0}.fig-pair img{display:block;width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.fig-pair figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px;line-height:1.35}
+/* layout helpers used by the preview editor */
+.fs-s{font-size:14px}.fs-l{font-size:19px}.fs-xl{font-size:23px;line-height:1.45}
+.writeup .w-30{max-width:30%}.writeup .w-50{max-width:50%}.writeup .w-75{max-width:75%}
+.writeup figure.w-30,.writeup figure.w-50,.writeup figure.w-75,.writeup div.w-30,.writeup div.w-50,.writeup div.w-75{margin-left:auto;margin-right:auto}
+.writeup > figure{margin:16px auto}.writeup > figure img,.writeup > figure video{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:8px;border:1px solid var(--line)}
+.writeup > figure figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px}
+.text-fig.tf-s{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.text-fig.tf-m{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.text-fig.tf-l{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+@media (max-width:640px){.writeup .w-30,.writeup .w-50,.writeup .w-75{max-width:100%}.text-fig.tf-s,.text-fig.tf-m,.text-fig.tf-l{grid-template-columns:1fr}}
+@media (max-width:640px){.writeup [style*="width"]{width:auto !important;margin-left:0 !important;margin-right:0 !important}.writeup .text-fig[style]{grid-template-columns:1fr !important}}
