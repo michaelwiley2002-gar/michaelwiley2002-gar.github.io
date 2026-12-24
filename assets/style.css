@@ -204,3 +204,5 @@ button.link.done{border-color:var(--accent)}
 @media (max-width:640px){.text-fig{grid-template-columns:1fr;gap:12px}.text-fig figure{max-width:260px;margin:0 auto}.photo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
 .text-fig.short{grid-template-columns:1fr 260px}.text-fig.short img{aspect-ratio:4/3;object-fit:cover;object-position:50% 40%}
 @media (max-width:640px){.text-fig.short{grid-template-columns:1fr}}
+.fig-stack{display:grid;gap:14px}
+body:not(.ed-on) .writeup p.ed-blank:empty{display:none}
