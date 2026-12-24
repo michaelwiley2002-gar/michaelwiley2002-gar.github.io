@@ -208,3 +208,6 @@ button.link.done{border-color:var(--accent)}
 body:not(.ed-on) .writeup p.ed-blank:empty{display:none}
 .text-fig,.text-fig.short{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
 @media (max-width:640px){.text-fig,.text-fig.short{grid-template-columns:1fr}}
+.fig-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:600px;margin:12px auto 24px;align-items:start}
+.fig-pair figure{margin:0}.fig-pair img{display:block;width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.fig-pair figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px;line-height:1.35}
