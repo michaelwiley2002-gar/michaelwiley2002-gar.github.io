@@ -230,6 +230,6 @@ body:not(.ed-on) .writeup p.ed-blank:empty{display:none}
 .text-row p{margin:0}.text-row figure{margin:0 0 8px}.text-row img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .text-row > div > p{font-size:14.5px}
 @media (max-width:640px){.text-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
-.fig-col figure{margin:0 0 6px}.fig-col > p{font-size:14.5px;margin:0 0 16px}.fig-col > p:last-child{margin-bottom:0}
-.text-fig.v3{grid-template-columns:minmax(0,1fr) 240px}.text-fig.v3 > div:first-child p + p{margin-top:14px}
+.fig-col figure{margin:0 0 4px}.fig-col > p{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.35;margin:0 0 10px}.fig-col > p:last-child{margin-bottom:0}
+.text-fig.v3{grid-template-columns:minmax(0,1fr) 220px;align-items:start;margin-top:4px}.writeup h3 + .text-fig.v3{margin-top:0}.text-fig.v3 > div:first-child p + p{margin-top:14px}
 @media (max-width:640px){.text-fig.v3{grid-template-columns:1fr}}
