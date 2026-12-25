@@ -226,7 +226,7 @@ body:not(.ed-on) .writeup p.ed-blank:empty{display:none}
 
 .text-fig.fit{grid-template-columns:minmax(0,3fr) minmax(0,1fr);align-items:start}
 @media (max-width:640px){.text-fig.fit{grid-template-columns:1fr}}
-.text-row{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:20px;align-items:start;margin:8px 0 16px}
+.text-row{display:grid;grid-template-columns:repeat(3,minmax(0,220px));justify-content:center;gap:32px;align-items:start;margin:8px 0 16px}
 .text-row p{margin:0}.text-row figure{margin:0 0 8px}.text-row img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
-.text-row > div > p{font-size:14.5px}.text-row > div:first-child > p{font-size:inherit}
-@media (max-width:640px){.text-row{grid-template-columns:1fr 1fr}.text-row > div:first-child{grid-column:1/-1}}
+.text-row > div > p{font-size:14.5px}
+@media (max-width:640px){.text-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
