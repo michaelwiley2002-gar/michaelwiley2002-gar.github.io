@@ -223,3 +223,6 @@ body:not(.ed-on) .writeup p.ed-blank:empty{display:none}
 .media-strip.four img,.media-strip.four video{height:300px;width:100%;object-fit:cover;border-radius:8px}
 .media-strip.four figcaption{font-size:12px;line-height:1.35}
 @media (max-width:640px){.media-strip.four{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}.media-strip.four img,.media-strip.four video{height:240px}}
+
+.text-fig.fit{grid-template-columns:minmax(0,3fr) minmax(0,1fr);align-items:start}
+@media (max-width:640px){.text-fig.fit{grid-template-columns:1fr}}
