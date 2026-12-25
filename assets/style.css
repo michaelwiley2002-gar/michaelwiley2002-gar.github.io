@@ -231,3 +231,5 @@ body:not(.ed-on) .writeup p.ed-blank:empty{display:none}
 .text-row > div > p{font-size:14.5px}
 @media (max-width:640px){.text-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
 .fig-col figure{margin:0 0 6px}.fig-col > p{font-size:14.5px;margin:0 0 16px}.fig-col > p:last-child{margin-bottom:0}
+.text-fig.v3{grid-template-columns:minmax(0,1fr) 240px}
+@media (max-width:640px){.text-fig.v3{grid-template-columns:1fr}}
