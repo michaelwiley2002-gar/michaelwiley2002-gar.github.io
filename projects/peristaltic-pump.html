@@ -42,7 +42,7 @@
 <div class="media-strip hemo grid2"><figure><img src="../assets/img/piezo-pump/hemolysis-v4-r1.jpg" alt="Five centrifuged blood samples from Iteration 3 hemolysis round 1" loading="lazy" width="421" height="315"><figcaption>Iteration 3 test, round 1 (bovine blood, 3x diluted). The diaphragm pump stopped for ~1 hour midway, so its result is likely not valid.</figcaption></figure><figure><img src="../assets/img/piezo-pump/hemolysis-v4-r2.jpg" alt="Five centrifuged blood samples from Iteration 3 hemolysis round 2" loading="lazy" width="417" height="312"><figcaption>Iteration 3 test, round 2 (bovine blood, 2x diluted), a valid run.</figcaption></figure></div>
 
 <h3>Iteration 4: Pump Control &amp; Structure Redesign</h3>
-<p class="ed-blank"></p>
+<p>I then found a motor driver that accepts the DAQ&#8217;s 3.3 V PWM signal directly from a DIO pin, which removed the need for the separate RC filter and op-amp board. I redesigned the control electronics around an Arduino Nano that selects whether the motor driver follows the internal (knob) or external (DAQ) signal, and added a compact LCD that shows live speed and status.</p>
 
 <h2>Testing &amp; Results</h2>
 <ul><li>Initial flow measured around 200 µL/min; with a PWM motor governor, flow was tuned to ~100 µL/min and checked with a syringe and micropipette.</li><li>Pumps ran all weekend unattended and were still pumping on Monday, with only slight wear on the cast face. A 60% infill TPU face held up through 4 days of continuous use.</li><li>In a ~4 hour hemolysis test with bovine blood, two of these pumps ran against two commercial peristaltic pumps, and the results were approximately the same.</li><li>Built several working pump assemblies for the lab.</li></ul>
