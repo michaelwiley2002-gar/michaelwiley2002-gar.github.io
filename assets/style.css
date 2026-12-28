@@ -242,3 +242,9 @@ body:not(.ed-on) .writeup p.ed-blank:empty{display:none}
 .cols > div > :first-child{margin-top:0}.cols > div > :last-child{margin-bottom:0}.cols p{margin:0 0 10px}
 .cols figure{margin:0 0 8px}.cols img,.cols video{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
 @media (max-width:640px){.cols{grid-auto-flow:row;grid-template-columns:1fr !important}.writeup .fig-col.two[style],.writeup .text-row[style]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
+.free{position:relative;margin:8px 0 16px}
+.free > *{position:absolute;margin:0;box-sizing:border-box}
+.free > figure img,.free > figure video{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+.free > p{margin:0}.free > p.cap{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.35}
+.free > figure figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px;line-height:1.35}
+@media (max-width:820px){.writeup .free{height:auto !important}.writeup .free > *{position:static !important;width:auto !important;margin:0 0 12px !important}.writeup .free > figure{max-width:420px;margin-left:auto !important;margin-right:auto !important}}
