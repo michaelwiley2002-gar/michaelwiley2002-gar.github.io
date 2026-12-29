@@ -18,23 +18,48 @@ document.querySelectorAll('.copy-email').forEach(btn => {
   });
 });
 
-// Size media beside text so it matches the text block's height (.text-fig.auto).
+// Media beside text (.text-fig.auto): size the media so it spans the same height
+// as the text, with as little white space above/below as possible.
+// 1) Try widths from 30% to 55% of the row and keep the one where the uncropped
+//    media + caption height best matches the text height.
+// 2) If the media is still taller than the text, crop it (object-fit: cover)
+//    to the text height, never wider than 16:9.
 (function () {
+  function ratio(m) {
+    var w = m.naturalWidth || m.videoWidth || +m.getAttribute('width') || 0;
+    var h = m.naturalHeight || m.videoHeight || +m.getAttribute('height') || 0;
+    return w && h ? w / h : 0.75;
+  }
   function fit() {
     document.querySelectorAll('.text-fig.auto').forEach(function (row) {
-      var text = row.firstElementChild, m = row.querySelector('figure img, figure video');
+      var text = row.firstElementChild, fig = row.querySelector('figure'),
+          m = fig && fig.querySelector('img, video');
       if (!text || !m) return;
-      if (window.innerWidth <= 640) { m.style.height = ''; return; }
-      // text height depends on the media width, so settle it in a few passes
-      for (var i = 0; i < 6; i++) {
-        var h = Math.max(240, Math.min(Math.round(text.getBoundingClientRect().height), 460));
-        if (m.style.height === h + 'px') break;
-        m.style.height = h + 'px';
+      if (window.innerWidth <= 640) {
+        row.style.gridTemplateColumns = ''; m.style.height = ''; m.style.objectFit = ''; return;
       }
+      var W = row.clientWidth, gap = parseFloat(getComputedStyle(row).columnGap) || 24,
+          ar = ratio(m), cap = fig.querySelector('figcaption'), best = null;
+      m.style.width = '100%'; m.style.objectFit = 'cover';
+      for (var f = 0.30; f <= 0.551; f += 0.025) {
+        var w = Math.round(W * f);
+        row.style.gridTemplateColumns = 'minmax(0,1fr) ' + w + 'px';
+        m.style.height = Math.round(w / ar) + 'px';
+        var th = text.getBoundingClientRect().height,
+            fh = fig.getBoundingClientRect().height,
+            d = Math.abs(fh - th);
+        if (!best || d < best.d) best = { w: w, d: d, th: th, fh: fh };
+      }
+      var capH = cap ? cap.getBoundingClientRect().height + 6 : 0;
+      row.style.gridTemplateColumns = 'minmax(0,1fr) ' + best.w + 'px';
+      var natural = best.w / ar,
+          target = text.getBoundingClientRect().height - capH;
+      m.style.height = Math.round(Math.max(best.w * 9 / 16, Math.min(natural, target))) + 'px';
     });
   }
+  var t; function soon() { clearTimeout(t); t = setTimeout(fit, 50); }
   window.addEventListener('load', fit);
-  window.addEventListener('resize', fit);
+  window.addEventListener('resize', soon);
   document.addEventListener('DOMContentLoaded', fit);
-  if (window.ResizeObserver) new ResizeObserver(fit).observe(document.documentElement);
+  document.addEventListener('loadedmetadata', soon, true);
 })();
