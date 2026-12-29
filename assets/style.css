@@ -251,5 +251,6 @@ body:not(.ed-on) .writeup p.ed-blank:empty{display:none}
 /* text beside media: media height follows the text block (set in site.js) */
 .text-fig.auto{grid-template-columns:minmax(0,1fr) auto;align-items:center}
 .text-fig.auto figure{max-width:none !important;justify-self:end}
+.text-fig.auto figcaption{width:0;min-width:100%}
 .text-fig.auto img,.text-fig.auto video{display:block;width:auto;max-width:100%;border-radius:8px}
 @media (max-width:640px){.text-fig.auto{grid-template-columns:1fr}.text-fig.auto figure{justify-self:center}.text-fig.auto img,.text-fig.auto video{height:auto !important;max-height:420px;width:auto}}
