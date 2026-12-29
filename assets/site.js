@@ -23,7 +23,8 @@ document.querySelectorAll('.copy-email').forEach(btn => {
 // 1) Try widths from 30% to 55% of the row and keep the one where the uncropped
 //    media + caption height best matches the text height.
 // 2) If the media is still taller than the text, crop it (object-fit: cover)
-//    to the text height, never wider than 16:9.
+//    toward the text height, but only as far as data-max-ar allows, so the
+//    whole subject stays in frame. No data-max-ar = never cropped.
 (function () {
   function ratio(m) {
     var w = m.naturalWidth || m.videoWidth || +m.getAttribute('width') || 0;
@@ -38,6 +39,10 @@ document.querySelectorAll('.copy-email').forEach(btn => {
       if (window.innerWidth <= 640) {
         row.style.gridTemplateColumns = ''; m.style.height = ''; m.style.objectFit = ''; return;
       }
+      // data-max-ar: widest crop (w/h) that still shows the whole subject;
+      // without it the media is never cropped. data-pos: object-position.
+      var maxAr = parseFloat(m.getAttribute('data-max-ar')) || 0;
+      if (m.getAttribute('data-pos')) m.style.objectPosition = m.getAttribute('data-pos');
       var W = row.clientWidth, gap = parseFloat(getComputedStyle(row).columnGap) || 24,
           ar = ratio(m), cap = fig.querySelector('figcaption'), best = null;
       m.style.width = '100%'; m.style.objectFit = 'cover';
@@ -54,7 +59,8 @@ document.querySelectorAll('.copy-email').forEach(btn => {
       row.style.gridTemplateColumns = 'minmax(0,1fr) ' + best.w + 'px';
       var natural = best.w / ar,
           target = text.getBoundingClientRect().height - capH;
-      m.style.height = Math.round(Math.max(best.w * 9 / 16, Math.min(natural, target))) + 'px';
+      var minH = maxAr ? best.w / Math.max(maxAr, ar) : natural;
+      m.style.height = Math.round(Math.max(minH, Math.min(natural, target))) + 'px';
     });
   }
   var t; function soon() { clearTimeout(t); t = setTimeout(fit, 50); }
