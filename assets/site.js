@@ -42,14 +42,16 @@ document.querySelectorAll('.copy-email').forEach(btn => {
       // data-max-ar: widest crop (w/h) that still shows the whole subject;
       // without it the media is never cropped. data-pos: object-position.
       var maxAr = parseFloat(m.getAttribute('data-max-ar')) || 0;
+      // data-min-ar: narrowest crop (w/h) allowed, for wide photos beside long text.
+      var minAr = parseFloat(m.getAttribute('data-min-ar')) || 0;
       if (m.getAttribute('data-pos')) m.style.objectPosition = m.getAttribute('data-pos');
       var W = row.clientWidth, gap = parseFloat(getComputedStyle(row).columnGap) || 24,
-          ar = ratio(m), cap = fig.querySelector('figcaption'), best = null;
+          ar = ratio(m), tallAr = minAr && minAr < ar ? minAr : ar, cap = fig.querySelector('figcaption'), best = null;
       m.style.width = '100%'; m.style.objectFit = 'cover';
       for (var f = 0.30; f <= 0.551; f += 0.025) {
         var w = Math.round(W * f);
         row.style.gridTemplateColumns = 'minmax(0,1fr) ' + w + 'px';
-        m.style.height = Math.round(w / ar) + 'px';
+        m.style.height = Math.round(w / tallAr) + 'px';
         var th = text.getBoundingClientRect().height,
             fh = fig.getBoundingClientRect().height,
             d = Math.abs(fh - th);
@@ -57,7 +59,7 @@ document.querySelectorAll('.copy-email').forEach(btn => {
       }
       var capH = cap ? cap.getBoundingClientRect().height + 6 : 0;
       row.style.gridTemplateColumns = 'minmax(0,1fr) ' + best.w + 'px';
-      var natural = best.w / ar,
+      var natural = best.w / tallAr,
           target = text.getBoundingClientRect().height - capH;
       var minH = maxAr ? best.w / Math.max(maxAr, ar) : natural;
       m.style.height = Math.round(Math.max(minH, Math.min(natural, target))) + 'px';
