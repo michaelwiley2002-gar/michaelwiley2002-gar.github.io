@@ -49,7 +49,7 @@ section .sub{color:var(--muted);margin:0 0 36px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
 .card{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .15s,box-shadow .15s;color:inherit}
 .card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08);text-decoration:none}
-.card .thumb{aspect-ratio:16/10;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:600;font-size:14px}
+.card .thumb{aspect-ratio:16/10;overflow:hidden;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:600;font-size:14px}
 .card .thumb img{width:100%;height:100%;object-fit:cover}
 .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card h3{margin:0;font-size:18px} .card .meta{font-size:13px;color:var(--muted)}
@@ -254,3 +254,6 @@ body:not(.ed-on) .writeup p.ed-blank:empty{display:none}
 .text-fig.auto figcaption{width:0;min-width:100%}
 .text-fig.auto img,.text-fig.auto video{display:block;width:100%;border-radius:8px}
 @media (max-width:640px){.text-fig.auto{grid-template-columns:1fr}.text-fig.auto figure{justify-self:center}.text-fig.auto img,.text-fig.auto video{height:auto !important;max-height:420px;width:100%;object-fit:cover}}
+
+.soon-h{font-size:22px;margin:56px 0 6px;letter-spacing:-.2px}
+.soon-sub{margin-bottom:24px}
