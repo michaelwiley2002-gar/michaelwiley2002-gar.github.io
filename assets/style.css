@@ -248,3 +248,9 @@ body:not(.ed-on) .writeup p.ed-blank:empty{display:none}
 .free > p{margin:0}.free > p.cap{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.35}
 .free > figure figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px;line-height:1.35}
 @media (max-width:820px){.writeup .free{height:auto !important}.writeup .free > *{position:static !important;width:auto !important;margin:0 0 12px !important}.writeup .free > figure{max-width:420px;margin-left:auto !important;margin-right:auto !important}}
+/* text beside media: media height follows the text block (set in site.js) */
+.text-fig.auto{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.text-fig.auto figure{max-width:none !important;width:100%}
+.text-fig.auto figcaption{width:0;min-width:100%}
+.text-fig.auto img,.text-fig.auto video{display:block;width:100%;border-radius:8px}
+@media (max-width:640px){.text-fig.auto{grid-template-columns:1fr}.text-fig.auto figure{justify-self:center}.text-fig.auto img,.text-fig.auto video{height:auto !important;max-height:420px;width:100%;object-fit:cover}}
