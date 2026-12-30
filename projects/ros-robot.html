@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Autonomous Mobile Robot Odometry and Control | Michael Wiley</title>
 <meta name="description" content="Michael Wiley, mechanical engineer (Boston University). Medical devices, fixtures, pumps and fabrication.">
-<link rel="stylesheet" href="../assets/style.css?v=38">
+<link rel="stylesheet" href="../assets/style.css?v=39">
 </head><body>
 <nav><div class="wrap"><a class="brand" href="../index.html">Michael Wiley</a>
 <ul><li><a href="../index.html#projects">Projects</a></li><li><a href="../index.html#experience">Experience</a></li>
@@ -11,9 +11,38 @@
 
 <main class="detail"><div class="wrap narrow">
 <a class="back" href="../index.html#projects">← All projects</a>
-<h1>Autonomous Mobile Robot Odometry and Control</h1><div class="meta">Boston University · Jan 2025 to Apr 2025</div>
+<h1>Autonomous Mobile Robot Odometry and Control</h1><div class="meta">Boston University, ME 416 · Jan 2025 to Apr 2025</div>
 <article class="writeup">
-<p class="soon">Write-up in the works. Details coming soon.</p>
+<h2>Problem</h2>
+<p>In Boston University&#8217;s ME416 Introduction to Robotics course, each team was handed a kit for a small three-wheeled, differential-drive robot (two driven wheels and a caster) with an onboard camera. Out of the box, the robot has no idea how far it has moved or where it is pointed, and no way to make decisions from what its camera sees. Over the semester we had to build it up, from wiring and motor control to software that lets it drive on its own.</p>
+<h2>Goal / Requirements</h2>
+<p class="added">Make the robot drive accurate, predictable motions on command, then follow a colored tape line around a track autonomously using only the camera, with all of the software written as Python ROS 2 nodes.</p>
+<h2>Design &amp; Build</h2>
+<h3>Robot assembly and motor control</h3>
+<p>We assembled the robot and wired the motors, encoders and camera, then wrote the low-level motor code that drives each wheel with PWM through the robot&#8217;s GPIO pins. A first open-loop test drove the robot around a square, which showed that the two motors did not run at the same speed for the same command and that pausing between moves changed how accurate the path was.</p>
+<h3>Differential-drive model and calibration</h3>
+<p>To command the robot in terms of forward speed and turning speed, rather than individual wheel speeds, I inverted the differential-drive model: a 2&#215;2 matrix built from two parameters, <em>k</em> (speed scaling) and <em>d</em> (turn sensitivity), maps the left and right wheel speeds to linear and angular speed, so taking its inverse gives the wheel speeds needed for any requested motion. Heading is then estimated by Euler integration of the angular speed, &#952;[k+1] = &#952;[k] + &#952;&#8217;[k]&#183;h.</p>
+<p>The model only works if <em>k</em> and <em>d</em> match the real robot, so we calibrated them by commanding fixed moves and measuring what actually happened. The left motor ran faster than the right, so I added per-motor speed factors (settled at 1.0 left, 0.9 right) to get the robot driving straight before tuning the model.</p>
+<div class="table-wrap"><table class="data">
+<thead><tr><th>Commanded 1 ft forward</th><th>Distance traveled</th></tr></thead>
+<tbody><tr><td><em>k</em> = 1.0</td><td>3.1 ft</td></tr><tr><td><em>k</em> = 2.0</td><td>2.0 ft</td></tr><tr><td><em>k</em> = 3.0</td><td>1.2 ft</td></tr><tr><td><em>k</em> = 3.2</td><td><strong>1.0 ft</strong></td></tr></tbody>
+</table>
+<table class="data">
+<thead><tr><th>Commanded one full turn</th><th>Rotation (approx.)</th></tr></thead>
+<tbody><tr><td><em>d</em> = 1.0</td><td>1260&#176;</td></tr><tr><td><em>d</em> = 0.4</td><td>540&#176;</td></tr><tr><td><em>d</em> = 0.30</td><td>324&#176;</td></tr><tr><td><em>d</em> = 0.312</td><td><strong>360&#176;</strong></td></tr></tbody>
+</table></div>
+<h3>ROS 2 nodes and teleoperation</h3>
+<p>The software is split into ROS 2 nodes that talk over topics. A motor command node subscribes to <code>/cmd_vel</code> (a <code>geometry_msgs/Twist</code> message holding linear and angular velocity), converts each command into left and right wheel speeds with the calibrated model, and sets the motors. With that in place the robot could be driven from the keyboard with ROS teleoperation before any autonomy was added.</p>
+<h3>Camera line detection</h3>
+<div class="text-fig auto"><div><p>To find the tape line, I trained a color threshold from sample images: pixels from &#8220;positive&#8221; images of the tape and &#8220;negative&#8221; images of the floor were plotted channel by channel, and the low and high threshold on each channel were picked to keep the tape and reject the floor. The image segmentation node then thresholds every camera frame into a black-and-white mask, finds the horizontal centroid of the line, draws it on the mask for debugging, and publishes the centroid on <code>/image/centroid</code>.</p></div><figure><img src="../assets/img/ros-robot/hsv-histograms.png" alt="Per-channel color histograms of the tape training image with the chosen thresholds marked" loading="lazy" width="628" height="477"><figcaption>Color distribution of the tape training image on each channel; black marks are the chosen low and high thresholds</figcaption></figure></div>
+<h3>PID line following</h3>
+<div class="text-fig auto"><div><p>The controller node subscribes to the centroid and compares it with the center of the 320-pixel-wide image (x = 160). That pixel error goes into a PID controller, whose output sets the angular speed in a <code>Twist</code> command on <code>/cmd_vel</code> while the robot drives forward at a constant linear speed. The error is also published on <code>/control_error</code> so it can be plotted live in rqt while tuning. On the first message the derivative and integral terms are skipped, since the derivative needs a previous error and the integral has had no time to accumulate.</p></div><figure><img src="../assets/img/ros-robot/segmented-line.png" alt="Segmented camera frame: the tape is white, the floor black, with a green vertical line at the detected centroid" loading="lazy" width="755" height="568" data-max-ar="1.4"><figcaption>Segmented camera frame with the detected line centroid in green</figcaption></figure></div>
+<h2>Testing &amp; Results</h2>
+<p>The color thresholds classified the training and cross-validation images perfectly, but did noticeably worse on the held-out test images taken under different conditions, which showed how sensitive a fixed threshold is to lighting.</p>
+<p>The PID gains were tuned on the robot first with only the proportional term and no forward speed, so the robot just turned in place to face the line, and then with all three terms on the full track. The final values were a forward speed of 0.15 with K<sub>p</sub> = 8&#215;10<sup>&#8722;4</sup>, K<sub>d</sub> = 3&#215;10<sup>&#8722;4</sup> and K<sub>i</sub> = 3.5&#215;10<sup>&#8722;4</sup>, and with these the robot followed the line around the full track on its own. Tuning was slowed down by the robot&#8217;s onboard computer crashing about every five minutes with all of the nodes and terminals running, so the gains could likely be improved further.</p>
+<h2>Next Steps</h2>
+<ul><li>Use the wheel encoders for closed-loop wheel speed control instead of fixed per-motor speed factors.</li><li>Make line detection more robust to lighting, for example by adapting the thresholds on the fly.</li><li>Reduce the computing load so the robot stays up long enough for finer gain tuning.</li></ul>
+<h2>Skills &amp; Tools</h2><div class="tags"><span class="tag">Python</span><span class="tag">ROS 2</span><span class="tag">PID Control</span><span class="tag">OpenCV</span><span class="tag">Computer Vision</span><span class="tag">Linux</span></div>
 </article>
 </div></main>
 <footer><div class="wrap">© 2026 Michael Wiley · <a href="https://www.linkedin.com/in/michael-wiley-762644211/">LinkedIn</a> · <a href="mailto:michaelwiley2002@gmail.com">michaelwiley2002@gmail.com</a> <button type="button" class="copy-email link" data-email="michaelwiley2002@gmail.com">Copy</button></div></footer>

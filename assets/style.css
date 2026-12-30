@@ -257,3 +257,8 @@ body:not(.ed-on) .writeup p.ed-blank:empty{display:none}
 
 .soon-h{font-size:22px;margin:56px 0 6px;letter-spacing:-.2px}
 .soon-sub{margin-bottom:24px}
+/* data tables (robot calibration) */
+.table-wrap{display:flex;flex-wrap:wrap;gap:20px;margin:8px 0 18px}
+.writeup table.data{border-collapse:collapse;font-size:14px;flex:1 1 240px}
+.writeup table.data th,.writeup table.data td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.writeup table.data th{background:rgba(0,0,0,.04);font-weight:600}
