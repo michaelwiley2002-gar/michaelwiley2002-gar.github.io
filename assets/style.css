@@ -265,3 +265,4 @@ body:not(.ed-on) .writeup p.ed-blank:empty{display:none}
 .text-fig.auto p+p{margin-top:12px}
 sup{font-size:.7em;line-height:0;vertical-align:.45em}
 .gallery.g1.wide img{width:100%;max-height:none}
+.gallery.explode video{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
