@@ -29,13 +29,15 @@ document.querySelectorAll('.copy-email').forEach(btn => {
   function ratio(m) {
     var w = m.naturalWidth || m.videoWidth || +m.getAttribute('width') || 0;
     var h = m.naturalHeight || m.videoHeight || +m.getAttribute('height') || 0;
-    return w && h ? w / h : 0.75;
+    return w && h ? w / h : 0;
   }
   function fit() {
     document.querySelectorAll('.text-fig.auto').forEach(function (row) {
       var text = row.firstElementChild, fig = row.querySelector('figure'),
           m = fig && fig.querySelector('img, video');
       if (!text || !m) return;
+      // Size unknown until the file loads (lazy images): wait, never guess a crop.
+      if (!ratio(m)) { row.style.gridTemplateColumns = ''; m.style.height = ''; m.style.objectFit = ''; return; }
       if (window.innerWidth <= 640) {
         row.style.gridTemplateColumns = ''; m.style.height = ''; m.style.objectFit = ''; return;
       }
@@ -70,4 +72,5 @@ document.querySelectorAll('.copy-email').forEach(btn => {
   window.addEventListener('resize', soon);
   document.addEventListener('DOMContentLoaded', fit);
   document.addEventListener('loadedmetadata', soon, true);
+  document.addEventListener('load', function (e) { if (e.target.tagName === 'IMG') soon(); }, true);
 })();
